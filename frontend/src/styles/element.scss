@@ -1,0 +1,87 @@
+@use 'sass:map';
+@use 'sass:color';
+
+$sage-primary: #5f8575;
+
+// 使用 Sass map 覆盖 Element Plus 主题变量。
+// Element Plus 会基于 primary base 自动推导 light-1 到 light-9，
+// 用于 hover、active、plain button 等交互状态。
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': $sage-primary,
+    ),
+    'success': (
+      'base': #5f9f7a,
+    ),
+    'warning': (
+      'base': #c79a54,
+    ),
+    'danger': (
+      'base': #c96f63,
+    ),
+    'info': (
+      'base': #7b8794,
+    ),
+  ),
+  $border-radius: (
+    'base': 12px,
+    'small': 12px,
+    'round': 16px,
+    'circle': 100%,
+  ),
+  $box-shadow: (
+    '': 0 16px 40px rgb(47 70 61 / 8%),
+    'light': 0 10px 28px rgb(47 70 61 / 7%),
+    'lighter': 0 6px 18px rgb(47 70 61 / 6%),
+    'dark': 0 20px 48px rgb(47 70 61 / 12%),
+  )
+);
+
+:root {
+  --finvibe-primary: #{$sage-primary};
+  --finvibe-primary-light: #{color.mix(#fff, $sage-primary, 88%)};
+  --finvibe-bg: #f8f9fa;
+  --finvibe-text: #1f2d2a;
+  --finvibe-muted: #73807b;
+  --finvibe-card-radius: 16px;
+  --finvibe-soft-shadow: 0 16px 40px rgb(47 70 61 / 8%);
+
+  --el-color-primary: #{$sage-primary};
+  --el-color-primary-light-1: #{color.mix(#fff, $sage-primary, 10%)};
+  --el-color-primary-light-2: #{color.mix(#fff, $sage-primary, 20%)};
+  --el-color-primary-light-3: #{color.mix(#fff, $sage-primary, 30%)};
+  --el-color-primary-light-4: #{color.mix(#fff, $sage-primary, 40%)};
+  --el-color-primary-light-5: #{color.mix(#fff, $sage-primary, 50%)};
+  --el-color-primary-light-6: #{color.mix(#fff, $sage-primary, 60%)};
+  --el-color-primary-light-7: #{color.mix(#fff, $sage-primary, 70%)};
+  --el-color-primary-light-8: #{color.mix(#fff, $sage-primary, 80%)};
+  --el-color-primary-light-9: #{color.mix(#fff, $sage-primary, 90%)};
+  --el-color-primary-dark-2: #{color.mix(#000, $sage-primary, 18%)};
+
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 12px;
+  --el-border-radius-round: 16px;
+  --el-box-shadow-light: var(--finvibe-soft-shadow);
+}
+
+// 弱化 Element Plus 卡片边框，统一成柔和的资产管理产品气质。
+.el-card {
+  border: 1px solid rgb(95 133 117 / 10%);
+  border-radius: var(--finvibe-card-radius);
+  box-shadow: var(--finvibe-soft-shadow);
+}
+
+.el-card__body {
+  padding: 24px;
+}
+
+.el-button {
+  font-weight: 600;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(95 133 117 / 12%) inset;
+}
